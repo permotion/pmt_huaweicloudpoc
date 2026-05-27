@@ -1,0 +1,11 @@
+controller:
+  replicaCount: 2
+
+  ingressClassResource:
+    name: nginx
+    default: false
+
+  service:
+    type: LoadBalancer
+    annotations:
+      kubernetes.io/elb.id: "3f232175-3f8e-4824-8b28-1bacaab59475"

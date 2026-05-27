@@ -1,0 +1,7 @@
+{
+  "metadata": {
+    "annotations": {
+      "kubernetes.io/elb.id": "REPLACE_ME_ELB_ID"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+org = "acme"
+region      = "eu-west-101"
+owner       = "platform-team"
+cost_center = "cc-0000"
+
+remote_state_bucket   = "<YOUR_OBS_BUCKET>"
+remote_state_endpoint = "https://obs.eu-west-101.myhuaweicloud.eu"
+
+# Same object key pattern as other stages pointing at 03-network.
+network_state_key = "network/eu/prod/terraform.tfstate"
+
+# Domain key in 03 outputs: RDS lands on network_subnet_ids[rds_network_domain]
+# (principal subnet). For a quick PoC this is enough; production would use a data subnet.
+rds_network_domain = "eu-dev"
+
+# Optional: pin another subnet UUID from the console.
+# rds_subnet_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# Empty = allow MySQL from entire VPC CIDR of rds_network_domain. Narrow for real tests.
+# rds_client_cidr = "10.31.5.0/24"
+
+# Bastión en VPC eu-prod (DMZ 10.30.x) → RDS en eu-dev: añade el CIDR de la VPC peer sin calcularlo a mano.
+rds_mysql_client_peer_domains = ["eu-prod"]
+
+# Alternativa manual (misma red que network_vpc_cidrs["eu-prod"] en 03, hoy 10.30.0.0/16):
+# rds_mysql_extra_client_cidrs = ["10.30.0.0/16"]
+
+# Copy to eu-dev.tfvars (gitignored) and set the MySQL admin password locally. Do not commit secrets.
+
+# DB instance type + size: single node, 2 vCPU, 4 GB (used to filter flavors when rds_flavor is empty).
+rds_instance_mode = "single"
+rds_flavor_vcpus  = 2
+rds_flavor_memory = 4
+
+# Time zone: Huawei MySQL create API expects UTC±HH:00 (hourly), e.g. Chisinau standard time:
+rds_time_zone = "UTC+02:00"
+
+# Empty = first matching flavor from data.huaweicloud_rds_flavors. Prefer pinning if plan fails:
+# rds_flavor = "<flavor-name-from-console>"
+
+rds_mysql_version = "8.0"
+
+enterprise_project_id = ""
+
+# Do not put AK/SK in this file. Export before plan/apply:
+#   export TF_VAR_huaweicloud_access_key="..."
+#   export TF_VAR_huaweicloud_secret_key="..."

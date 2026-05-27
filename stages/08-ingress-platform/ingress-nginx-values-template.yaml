@@ -1,0 +1,12 @@
+# Copy this file per environment (eu-dev, eu-prod, us-prod) and set the ELB id.
+controller:
+  replicaCount: 2
+
+  ingressClassResource:
+    name: nginx
+    default: false
+
+  service:
+    type: LoadBalancer
+    annotations:
+      kubernetes.io/elb.id: "REPLACE_ME_ELB_ID"

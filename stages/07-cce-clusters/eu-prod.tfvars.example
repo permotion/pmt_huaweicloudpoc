@@ -1,0 +1,25 @@
+org = "acme"
+region      = "eu-west-101"
+owner       = "platform-team"
+cost_center = "cc-0000"
+
+remote_state_bucket   = "<YOUR_OBS_BUCKET>"
+remote_state_endpoint = "https://obs.eu-west-101.myhuaweicloud.eu"
+network_state_key     = "network/eu/prod/terraform.tfstate"
+
+cce_subnets_state_key = "cce-subnets/eu/prod/terraform.tfstate"
+cce_cluster_domains   = ["eu-prod"]
+
+cluster_flavor_id = "REPLACE_ME"
+cluster_version   = "REPLACE_ME"
+
+node_pool_flavor_id = "REPLACE_ME"
+node_pool_os        = "EulerOS 2.9"
+node_pool_key_pair  = "REPLACE_ME"
+# node_pool_password = "REPLACE_ME"
+
+node_pool_initial_node_count = 2
+
+# Prefer TF_VAR_huaweicloud_access_key / TF_VAR_huaweicloud_secret_key from environment.
+huaweicloud_access_key = "REPLACE_ME"
+huaweicloud_secret_key = "REPLACE_ME"

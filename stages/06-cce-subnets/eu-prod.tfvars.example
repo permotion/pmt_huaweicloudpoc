@@ -1,0 +1,36 @@
+org = "acme"
+region      = "eu-west-101"
+owner       = "platform-team"
+cost_center = "cc-0000"
+
+remote_state_bucket   = "<YOUR_OBS_BUCKET>"
+remote_state_endpoint = "https://obs.eu-west-101.myhuaweicloud.eu"
+network_state_key     = "network/eu/prod/terraform.tfstate"
+
+default_availability_zone = "eu-west-101a"
+
+# Solo eu-prod: descomenta y ajusta cuando toque (opcion A: par multi-AZ compartido por pools).
+# Convencion: 10.30.5 / 10.30.6 reservados para CCE; 10.30.2-3 = DMZ/public-edge (stage 04).
+#
+# cce_segments = {
+#   eu-prod = {
+#     cce-101a = {
+#       cidr              = "10.30.5.0/24"
+#       gateway_ip        = "10.30.5.1"
+#       availability_zone = "eu-west-101a"
+#     }
+#     cce-101b = {
+#       cidr              = "10.30.6.0/24"
+#       gateway_ip        = "10.30.6.1"
+#       availability_zone = "eu-west-101b"
+#     }
+#   }
+# }
+
+cce_segments = {}
+
+# NAT CCE en prod se define junto con cce_segments cuando se active este entorno.
+enable_cce_nat_gateway = false
+
+huaweicloud_access_key = "REPLACE_ME"
+huaweicloud_secret_key = "REPLACE_ME"
